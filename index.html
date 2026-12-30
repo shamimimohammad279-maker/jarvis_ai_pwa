@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>J.A.R.V.I.S | AI OS</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050a15">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="app-container">
+        <header class="jarvis-header">
+            <div class="logo-area">
+                <div class="arc-reactor" id="reactorStatus"></div>
+                <div>
+                    <h1>J.A.R.V.I.S</h1>
+                    <span class="status-text" id="statusText">سیستم آماده است</span>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="googleConnectBtn" title="اتصال به گوگل">
+                    <i class="fa-brands fa-google"></i>
+                </button>
+                <button class="icon-btn" id="settingsBtn" title="تنظیمات سیستم">
+                    <i class="fa-solid fa-sliders"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="chat-container" id="chatBox">
+            <div class="message ai-msg">
+                <div class="msg-content">
+                    درود بر شما. سیستم‌های عصبی جارویس آنلاین هستند. برای شروع می‌توانید API دلخواه خود را از بخش تنظیمات وارد کنید یا با من صحبت کنید.
+                </div>
+            </div>
+        </main>
+
+        <div class="file-preview-bar hidden" id="filePreviewBar">
+            <span id="fileNamePreview"></span>
+            <button id="removeFileBtn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <footer class="input-area">
+            <input type="file" id="fileInput" hidden accept="image/*,.txt,.pdf,.json,.csv,.js,.py,.html">
+            <button class="action-btn" id="attachBtn" title="تحلیل فایل / تصویر">
+                <i class="fa-solid fa-paperclip"></i>
+            </button>
+            <textarea id="userInput" rows="1" placeholder="دستور خود را بنویسید یا بگویید..."></textarea>
+            <button class="action-btn voice-btn" id="voiceBtn" title="مکالمه صوتی">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+            <button class="action-btn send-btn" id="sendBtn" title="ارسال">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </footer>
+    </div>
+
+    <div class="modal hidden" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-microchip"></i> پیکربندی هسته جارویس</h2>
+                <button class="close-btn" id="closeSettingsBtn">&times;</button>
+            </div>
+            <div class="settings-body">
+                <div class="input-group">
+                    <label>آدرس API سفارشی (Base URL / Endpoint)</label>
+                    <input type="text" id="apiEndpoint" placeholder="https://api.openai.com/v1/chat/completions">
+                    <small>پشتیبانی از OpenAI, OpenRouter, Groq, Ollama, Gemini و...</small>
+                </div>
+                <div class="input-group">
+                    <label>کلید API (API Key)</label>
+                    <input type="password" id="apiKey" placeholder="sk-...">
+                </div>
+                <div class="input-group">
+                    <label>نام مدل (Model Name)</label>
+                    <input type="text" id="modelName" placeholder="gpt-4o-mini یا deepseek/deepseek-chat">
+                </div>
+                <div class="input-group">
+                    <label>دستورالعمل سیستمی (System Prompt / شخصیت جارویس)</label>
+                    <textarea id="systemPrompt" rows="3"></textarea>
+                </div>
+                <div class="input-group row-group">
+                    <div>
+                        <label>خلاقیت (Temperature): <span id="tempVal">0.7</span></label>
+                        <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+                    </div>
+                    <div class="toggle-group">
+                        <label for="autoSpeak">پاسخ صوتی خودکار</label>
+                        <input type="checkbox" id="autoSpeak" checked>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Google Client ID (برای اتصال مستقیم OAuth)</label>
+                    <input type="text" id="googleClientId" placeholder="xxxx.apps.googleusercontent.com">
+                </div>
+                <div class="input-group">
+                    <label>وضعیت پل کنترل اندروید (APK Bridge)</label>
+                    <div class="bridge-status" id="bridgeStatus">غیرفعال (محیط وب / PWA)</div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="danger-btn" id="clearChatBtn">پاک کردن تاریخچه</button>
+                <button class="primary-btn" id="saveSettingsBtn">ذخیره و اعمال</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "J.A.R.V.I.S AI Assistant",
+  "short_name": "JARVIS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#050a15",
+  "theme_color": "#050a15",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/4712/4712139.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
